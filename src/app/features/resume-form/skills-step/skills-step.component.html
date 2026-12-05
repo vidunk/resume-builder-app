@@ -1,0 +1,26 @@
+<section class="step">
+  <h2>Skills</h2>
+  <label class="field"><span>Add a skill and press Enter</span>
+    <input type="text" placeholder="Angular, TypeScript, Photoshop, Excel..." [ngModel]="draft()" (ngModelChange)="draft.set($event)" (keyup.enter)="addSkill()" /></label>
+  <p class="hint">Use the exact names used in job posts (e.g. "TypeScript", not "TS"). ATS matches keywords.</p>
+  <div class="chips">
+    @for (skill of state.skills(); track skill) {
+      <span class="chip">{{ skill }}
+        <button type="button" (click)="state.removeSkill(skill)" aria-label="Remove skill">×</button></span>
+    } @empty {
+      <p class="empty">No skills added yet.</p>
+    }
+  </div>
+
+  <h2>Certifications</h2>
+  <label class="field"><span>Add a certification and press Enter</span>
+    <input type="text" placeholder="AWS Cloud Practitioner (Amazon)" [ngModel]="certDraft()" (ngModelChange)="certDraft.set($event)" (keyup.enter)="addCert()" /></label>
+  <div class="chips">
+    @for (cert of state.certifications(); track cert) {
+      <span class="chip">{{ cert }}
+        <button type="button" (click)="state.removeCertification(cert)" aria-label="Remove certification">×</button></span>
+    } @empty {
+      <p class="empty">No certifications added yet.</p>
+    }
+  </div>
+</section>

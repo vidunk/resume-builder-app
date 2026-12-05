@@ -1,0 +1,22 @@
+.panel { display: flex; flex-direction: column; gap: 0.8rem; max-width: 640px; }
+.hint { color: #667085; font-size: 0.85rem; margin: 0; }
+h3 { margin: 0.6rem 0 0; font-size: 0.95rem; }
+.score { --c: #b91c1c; }
+.score.mid { --c: #b45309; }
+.score.good { --c: #047857; }
+.num { font-size: 2.2rem; font-weight: 700; color: var(--c); }
+.num small { font-size: 1rem; color: #667085; font-weight: 500; }
+.bar { height: 10px; background: #e4e7ec; border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; background: var(--c); transition: width 0.3s; }
+.checks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.checks li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.92rem; }
+.icon { color: #047857; font-weight: 700; width: 1.1rem; }
+.fail .icon { color: #b91c1c; }
+.tip { color: #667085; font-size: 0.82rem; margin-top: 0.1rem; }
+textarea { padding: 0.6rem 0.75rem; border: 1px solid #d0d5dd; border-radius: 8px; font-size: 0.95rem; font-family: inherit; }
+.kw { display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.9rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
+.chip { padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.8rem; font-weight: 500; }
+.chip.ok { background: #ecfdf3; color: #047857; }
+.chip.miss { background: #fef2f2; color: #b91c1c; }
+.none { color: #667085; font-style: italic; }

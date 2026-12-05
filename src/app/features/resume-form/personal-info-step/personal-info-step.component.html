@@ -1,0 +1,94 @@
+<section class="step">
+  <h2>Personal Information</h2>
+
+  <div class="row">
+    <label class="field"
+      ><span>Full Name</span>
+      <input
+        type="text"
+        placeholder="First Name Last Name"
+        [ngModel]="state.fullName()"
+        (ngModelChange)="state.fullName.set($event)"
+    /></label>
+    <label class="field"
+      ><span>Target Role</span>
+      <input
+        type="text"
+        placeholder="Angular Developer"
+        [ngModel]="state.targetRole()"
+        (ngModelChange)="state.targetRole.set($event)"
+    /></label>
+  </div>
+
+  <div class="row">
+    <label class="field"
+      ><span>Email</span>
+      <input
+        type="email"
+        placeholder="vidun@example.com"
+        [ngModel]="state.email()"
+        (ngModelChange)="state.email.set($event)"
+    /></label>
+    <label class="field"
+      ><span>Phone</span>
+      <input
+        type="tel"
+        placeholder="Your Mobile Number"
+        [ngModel]="state.phone()"
+        (ngModelChange)="state.phone.set($event)"
+    /></label>
+  </div>
+
+  <div class="row">
+    <label class="field"
+      ><span>Location</span>
+      <input
+        type="text"
+        placeholder="Chennai, India"
+        [ngModel]="state.location()"
+        (ngModelChange)="state.location.set($event)"
+    /></label>
+    <label class="field"
+      ><span>LinkedIn</span>
+      <input
+        type="text"
+        placeholder="linkedin.com/in/yourname"
+        [ngModel]="state.linkedin()"
+        (ngModelChange)="state.linkedin.set($event)"
+    /></label>
+  </div>
+
+  <div class="row">
+    <label class="field"
+      ><span>GitHub</span>
+      <input
+        type="text"
+        placeholder="github.com/yourname"
+        [ngModel]="state.github()"
+        (ngModelChange)="state.github.set($event)"
+    /></label>
+    <label class="field"
+      ><span>Portfolio / Website</span>
+      <input
+        type="text"
+        placeholder="behance.net/yourname"
+        [ngModel]="state.portfolio()"
+        (ngModelChange)="state.portfolio.set($event)"
+    /></label>
+  </div>
+
+  <label class="field"
+    ><span>Summary</span>
+    <textarea
+      rows="4"
+      placeholder="3-4 lines about you..."
+      [ngModel]="state.summary()"
+      (ngModelChange)="state.summary.set($event)"
+    ></textarea>
+    <span class="hint"
+      >Fill in your role, skills and projects first, then click Auto-write. You can edit the
+      result.</span
+    >
+  </label>
+  <button type="button" class="btn-secondary" (click)="autoWrite()">Auto-write summary</button>
+</section>

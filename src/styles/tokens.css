@@ -1,0 +1,18 @@
+/* Colors and sizes used by the app UI (not the resume itself). */
+@layer tokens {
+  :root {
+    --ink: #101828;
+    --muted: #667085;
+    --line: #e4e7ec;
+    --pane: #e9ecf1; /* the grey desk the resume paper sits on */
+
+    --brand: #6366f1;
+    --brand-dark: #4338ca;
+    --brand-soft: #eef2ff;
+
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+
+    --radius: 10px;
+  }
+}

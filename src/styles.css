@@ -1,1 +1,19 @@
-/* You can add global styles to this file, and also import other style files */
+/*
+  Global styles live in src/styles/*.css and are pulled in here.
+
+  Cascade layers: a rule in a later layer beats a rule in an earlier one,
+  no matter how specific the selectors are. That is why a template can
+  override the sheet defaults without any specificity tricks.
+*/
+@layer tokens, base, forms, resume, templates, modes, print;
+
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/forms.css';
+@import './styles/resume-sheet.css';
+@import './styles/templates/general.css';
+@import './styles/templates/it.css';
+@import './styles/templates/business.css';
+@import './styles/templates/designer.css';
+@import './styles/modes.css';
+@import './styles/print.css';

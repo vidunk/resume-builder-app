@@ -1,0 +1,32 @@
+<section class="step">
+  <h2>Experience</h2>
+  @for (exp of state.experience(); track exp.id) {
+    <div class="card">
+      <div class="row">
+        <label class="field"><span>Job Title</span>
+          <input type="text" placeholder="Frontend Intern" [ngModel]="exp.title" (ngModelChange)="state.updateExperience(exp.id, { title: $event })" /></label>
+        <label class="field"><span>Company</span>
+          <input type="text" placeholder="Acme Corp" [ngModel]="exp.company" (ngModelChange)="state.updateExperience(exp.id, { company: $event })" /></label>
+      </div>
+      <label class="field"><span>Duration</span>
+        <input type="text" placeholder="Jun 2025 - Aug 2025" [ngModel]="exp.duration" (ngModelChange)="state.updateExperience(exp.id, { duration: $event })" /></label>
+
+      <label class="field"><span>Rough notes (what did you do?)</span>
+        <textarea rows="3" placeholder="built login page, fixed bugs, worked on API" [ngModel]="exp.description" (ngModelChange)="state.updateExperience(exp.id, { description: $event })"></textarea>
+      </label>
+      <button type="button" class="btn-secondary" [disabled]="!exp.description.trim()" (click)="improve(exp.id, exp.description)">
+        Improve wording
+      </button>
+
+      <label class="field"><span>Resume bullets (one per line, editable)</span>
+        <textarea rows="4" [ngModel]="exp.bullets" (ngModelChange)="state.updateExperience(exp.id, { bullets: $event })"></textarea>
+        <span class="hint">Tip: add real numbers, e.g. "reduced load time by 20%".</span>
+      </label>
+
+      <button type="button" class="btn-danger" (click)="state.removeExperience(exp.id)">Remove</button>
+    </div>
+  } @empty {
+    <p class="empty">No experience added yet. Freshers can skip this and use Projects.</p>
+  }
+  <button type="button" class="btn-primary" (click)="state.addExperience()">+ Add Experience</button>
+</section>

@@ -1,0 +1,45 @@
+/* The app fills the whole window: a slim header, then the editor + preview below it. */
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.app-header {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 1.25rem;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+
+  & h1 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  & p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+}
+
+app-resume-builder-page {
+  flex: 1;
+  min-height: 0; /* lets the two panes scroll instead of stretching the page */
+}
+
+/* On phones and small tablets the page scrolls normally and the panes stack. */
+@media (max-width: 900px) {
+  :host {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .app-header p {
+    display: none;
+  }
+}

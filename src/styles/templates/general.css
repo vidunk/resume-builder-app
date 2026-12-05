@@ -1,0 +1,70 @@
+/* General-purpose templates: Classic, Modern, Minimal, Compact, plus Fresher. */
+@layer templates {
+  /* Classic: centered name with accent underlines. The safe default. */
+  .resume.t-classic {
+    & .head { padding-bottom: 0.6em; text-align: center; }
+    & h1 { color: var(--accent); }
+    & h2 { padding-bottom: 0.15em; border-bottom: 1.5px solid var(--accent); }
+  }
+
+  /* Modern: left aligned, with accent bars. */
+  .resume.t-modern {
+    & .head {
+      margin-bottom: 0.4em;
+      padding-left: 14px;
+      border-left: 6px solid var(--accent);
+    }
+    & h1 { color: var(--accent); }
+    & h2 {
+      padding-left: 8px;
+      color: var(--accent);
+      border-left: 4px solid var(--accent);
+    }
+  }
+
+  /* Minimal: lots of air, almost no decoration. */
+  .resume.t-minimal {
+    line-height: 1.6;
+
+    & h1 { font-weight: 400; letter-spacing: 0.04em; }
+    & .role { font-weight: 400; color: #555; }
+    & h2 {
+      margin-top: 1.6em;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+    }
+  }
+
+  /* Compact: name on the left, contact on the right, tighter spacing. */
+  .resume.t-compact {
+    line-height: 1.3;
+
+    & .head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    & h1 { font-size: 1.7em; color: var(--accent); }
+    & h2 { margin: 0.8em 0 0.3em; border-bottom: 1px solid #999; }
+    & .contact { margin: 0; text-align: right; }
+    & .entry { margin-bottom: 0.45em; }
+  }
+
+  /* Fresher: shouts the name, uses tinted heading strips. */
+  .resume.t-fresher {
+    & .head { padding-bottom: 0.4em; text-align: center; }
+    & h1 {
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    & h2 {
+      padding: 0.25em 0.6em;
+      background: var(--tint);
+      border-left: 4px solid var(--accent);
+    }
+  }
+}

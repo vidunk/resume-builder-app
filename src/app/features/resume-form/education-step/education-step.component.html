@@ -1,0 +1,17 @@
+<section class="step">
+  <h2>Education</h2>
+  @for (edu of state.education(); track edu.id) {
+    <div class="card">
+      <label class="field"><span>Degree</span>
+        <input type="text" placeholder="B.E. Computer Science" [ngModel]="edu.degree" (ngModelChange)="state.updateEducation(edu.id, { degree: $event })" /></label>
+      <label class="field"><span>Institution</span>
+        <input type="text" placeholder="Anna University" [ngModel]="edu.institution" (ngModelChange)="state.updateEducation(edu.id, { institution: $event })" /></label>
+      <label class="field"><span>Year</span>
+        <input type="text" placeholder="2022 - 2026" [ngModel]="edu.year" (ngModelChange)="state.updateEducation(edu.id, { year: $event })" /></label>
+      <button type="button" class="btn-danger" (click)="state.removeEducation(edu.id)">Remove</button>
+    </div>
+  } @empty {
+    <p class="empty">No education added yet.</p>
+  }
+  <button type="button" class="btn-primary" (click)="state.addEducation()">+ Add Education</button>
+</section>

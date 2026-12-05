@@ -1,0 +1,56 @@
+<div class="workspace">
+
+  <!-- LEFT (40%): the editor -->
+  <aside class="editor no-print">
+    <nav class="tabs" aria-label="Resume sections">
+      @for (name of tabNames; track name; let i = $index) {
+        <button type="button" class="tab" [class.active]="activeTab() === i" (click)="activeTab.set(i)">
+          <span class="num">{{ i + 1 }}</span>{{ name }}
+        </button>
+      }
+    </nav>
+
+    <div class="tab-content">
+      @switch (activeTab()) {
+        @case (0) { <app-personal-info-step /> }
+        @case (1) { <app-experience-step /> }
+        @case (2) { <app-projects-step /> }
+        @case (3) { <app-education-step /> }
+        @case (4) { <app-skills-step /> }
+        @case (5) { <app-design-panel /> }
+        @case (6) { <app-ats-panel /> }
+      }
+    </div>
+
+    <div class="actions">
+      <div class="step-nav">
+        <button type="button" class="btn-ghost" [disabled]="prevName() === null" (click)="goBack()">
+          ← Back
+        </button>
+        @if (nextName(); as next) {
+          <button type="button" class="btn-ghost" (click)="goNext()">Next: {{ next }} →</button>
+        }
+        <button type="button" class="btn-download" (click)="downloadPdf()">Download PDF</button>
+      </div>
+
+      <div class="extras">
+        <button type="button" class="btn-link" (click)="copyAsText()">
+          {{ justCopied() ? 'Copied!' : 'Copy as text' }}
+        </button>
+        <button type="button" class="btn-link" (click)="state.loadSample()">Load sample data</button>
+        <button type="button" class="btn-link" (click)="state.reset()">Clear all</button>
+      </div>
+
+      <p class="note">
+        In the print window choose <strong>Save as PDF</strong> and turn off
+        <strong>Headers and footers</strong>.
+      </p>
+    </div>
+  </aside>
+
+  <!-- RIGHT (60%): the live resume -->
+  <main class="preview-panel">
+    <app-resume-preview />
+  </main>
+
+</div>

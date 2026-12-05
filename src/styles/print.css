@@ -1,0 +1,70 @@
+/*
+  Printing / "Save as PDF": show only the resume, as real selectable text.
+  The page margin itself is added by ExportService just before printing,
+  because it depends on 1-page / 2-page mode.
+*/
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@layer print {
+  @media print {
+    body {
+      background: #fff !important;
+    }
+
+    .no-print {
+      display: none !important;
+    }
+
+    /* Undo the full-window app layout so the resume flows onto normal pages */
+    app-root,
+    app-resume-builder-page,
+    app-resume-preview {
+      display: block !important;
+      height: auto !important;
+    }
+
+    .workspace {
+      display: block !important;
+      height: auto !important;
+    }
+
+    .preview-panel,
+    .sheet-scroll {
+      min-width: 0 !important;
+      padding: 0 !important;
+      background: none !important;
+      overflow: visible !important;
+    }
+
+    /* The on-screen zoom must not affect the printout */
+    .sheet-frame {
+      width: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+    }
+
+    .resume {
+      transform: none !important;
+      width: 100% !important;
+      min-height: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+
+      /* The browser's page margin replaces the on-screen padding */
+      &:not(.t-creative, .t-studio, .t-sidebar) {
+        padding: 0 !important;
+      }
+
+      /* Hide the dashed page-break guides */
+      &::before,
+      &::after {
+        display: none !important;
+      }
+    }
+  }
+}

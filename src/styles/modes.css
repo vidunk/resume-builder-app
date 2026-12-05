@@ -1,0 +1,14 @@
+/*
+  Page modes. This layer comes after the templates on purpose:
+  "1 page" has to tighten spacing no matter which template is active.
+  (The text shrinking itself is done by the component, via --fit.)
+*/
+@layer modes {
+  .resume.one-page {
+    line-height: 1.36;
+
+    & h2 { margin-top: 0.85em; }
+    & .entry { margin-bottom: 0.5em; }
+    & section { margin-bottom: 0.25em; }
+  }
+}

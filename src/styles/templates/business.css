@@ -1,0 +1,80 @@
+/* Non-IT / Business: Professional, Executive and Timeline. */
+@layer templates {
+  /* Professional: name on the left, contact on the right, strong rule underneath. */
+  .resume.t-professional {
+    & .head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 0.6em;
+      border-bottom: 3px solid var(--accent);
+    }
+    & h1 { color: #111; }
+    & .contact { margin: 0; text-align: right; }
+    & h2 {
+      padding-bottom: 0.15em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--rule);
+    }
+  }
+
+  /* Executive: elegant, centered, letter-spaced. */
+  .resume.t-executive {
+    & .head {
+      margin-bottom: 0.4em;
+      padding: 0.9em 0;
+      text-align: center;
+      border-block: 1px solid #111;
+    }
+    & h1 {
+      font-size: 2.1em;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    & .role {
+      font-size: 0.95em;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft-text);
+    }
+    & h2 {
+      padding-bottom: 0.2em;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-align: center;
+      border-bottom: 1px solid #ccc;
+    }
+  }
+
+  /* Timeline: every job sits on a vertical line with a dot. */
+  .resume.t-timeline {
+    & .head {
+      padding-bottom: 0.6em;
+      border-bottom: 2px solid var(--accent);
+    }
+    & h1,
+    & h2 { color: var(--accent); }
+
+    & .entry {
+      position: relative;
+      margin-left: 5px;
+      padding-left: 16px;
+      border-left: 2px solid var(--accent);
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0.4em;
+        left: -7px;
+        width: 12px;
+        height: 12px;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+    }
+  }
+}

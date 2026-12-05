@@ -1,0 +1,29 @@
+<section class="step">
+  <h2>Projects</h2>
+  @for (p of state.projects(); track p.id) {
+    <div class="card">
+      <div class="row">
+        <label class="field"><span>Project Name</span>
+          <input type="text" placeholder="Task Manager App" [ngModel]="p.name" (ngModelChange)="state.updateProject(p.id, { name: $event })" /></label>
+        <label class="field"><span>Tech Used</span>
+          <input type="text" placeholder="Angular, TypeScript, Firebase" [ngModel]="p.tech" (ngModelChange)="state.updateProject(p.id, { tech: $event })" /></label>
+      </div>
+
+      <label class="field"><span>Rough notes (what did you build?)</span>
+        <textarea rows="3" placeholder="made a task app with login, added filters, deployed on firebase" [ngModel]="p.description" (ngModelChange)="state.updateProject(p.id, { description: $event })"></textarea>
+      </label>
+      <button type="button" class="btn-secondary" [disabled]="!p.description.trim()" (click)="improve(p.id, p.description)">
+        Improve wording
+      </button>
+
+      <label class="field"><span>Resume bullets (one per line, editable)</span>
+        <textarea rows="4" [ngModel]="p.bullets" (ngModelChange)="state.updateProject(p.id, { bullets: $event })"></textarea>
+      </label>
+
+      <button type="button" class="btn-danger" (click)="state.removeProject(p.id)">Remove</button>
+    </div>
+  } @empty {
+    <p class="empty">No projects added yet.</p>
+  }
+  <button type="button" class="btn-primary" (click)="state.addProject()">+ Add Project</button>
+</section>

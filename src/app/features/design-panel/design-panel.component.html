@@ -1,0 +1,47 @@
+<section class="panel">
+  <h2>Design</h2>
+
+  <h3>Template ({{ visible().length }})</h3>
+
+  @if (suggestion()) {
+    <p class="suggest">
+      Based on your target role, try <button type="button" class="link" (click)="filter.set(suggestion()!)">{{ suggestion() }}</button> templates.
+    </p>
+  }
+
+  <div class="filters">
+    @for (c of categories; track c) {
+      <button type="button" class="filter" [class.active]="filter() === c" (click)="filter.set(c)">{{ c }}</button>
+    }
+  </div>
+
+  <div class="templates">
+    @for (t of visible(); track t.id) {
+      <button type="button" class="tpl" [class.active]="state.template() === t.id" (click)="state.template.set(t.id)">
+        <strong>{{ t.name }}</strong>
+        <span class="best">{{ t.bestFor }}</span>
+        <span>{{ t.description }}</span>
+        <em [class.ok]="t.atsSafe">{{ t.atsSafe ? 'ATS-friendly' : 'Not ATS-safe' }}</em>
+      </button>
+    }
+  </div>
+
+  <h3>Font</h3>
+  <select [ngModel]="state.fontFamily()" (ngModelChange)="state.fontFamily.set($event)">
+    @for (f of fonts; track f.label) {
+      <option [value]="f.value">{{ f.label }}</option>
+    }
+  </select>
+
+  <h3>Font size: {{ state.fontSize() }}px</h3>
+  <input type="range" min="12" max="17" step="0.5" [ngModel]="state.fontSize()" (ngModelChange)="state.fontSize.set(+$event)" />
+
+  <h3>Accent color</h3>
+  <div class="colors">
+    @for (c of colors; track c) {
+      <button type="button" class="swatch" [style.background]="c" [class.active]="state.accentColor() === c"
+              (click)="state.accentColor.set(c)" [attr.aria-label]="'Use color ' + c"></button>
+    }
+    <input type="color" [ngModel]="state.accentColor()" (ngModelChange)="state.accentColor.set($event)" aria-label="Custom color" />
+  </div>
+</section>

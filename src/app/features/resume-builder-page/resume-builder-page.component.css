@@ -1,0 +1,185 @@
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+  Two panes that scroll on their own, like a code editor with a live preview.
+  2fr + 3fr is exactly 40% / 60%. minmax(0, ...) stops wide content from pushing the split.
+*/
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: minmax(0, 1fr); /* each pane gets the full height and scrolls inside it */
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------------- Left: editor ---------------- */
+.editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fff;
+  border-right: 1px solid var(--line);
+  box-shadow: 2px 0 12px rgb(16 24 40 / 0.04);
+}
+
+.tabs {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.45rem;
+  background: #fff;
+  border: 1px solid #d0d5dd;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #344054;
+  cursor: pointer;
+
+  &:hover {
+    background: #f9fafb;
+  }
+
+  &.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+
+  & .num {
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    background: var(--brand-soft);
+    border-radius: 50%;
+    color: var(--brand-dark);
+    font-size: 0.75rem;
+  }
+
+  &.active .num {
+    background: rgb(255 255 255 / 0.25);
+    color: #fff;
+  }
+}
+
+/* Only this part scrolls. The tabs above and the buttons below stay in view. */
+.tab-content {
+  flex: 1;
+  min-height: 0;
+  padding: 1.25rem 1.1rem 1.5rem;
+  overflow-y: auto;
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.8rem 1.1rem 0.9rem;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 12px rgb(16 24 40 / 0.05);
+}
+
+.step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+
+  & button {
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.btn-ghost {
+  background: #f2f4f7;
+  color: var(--ink);
+}
+
+/* The main call to action: pushed to the right edge */
+.btn-download {
+  margin-left: auto;
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 2px 6px rgb(99 102 241 / 0.35);
+
+  &:hover {
+    background: var(--brand-dark);
+  }
+}
+
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+}
+
+.btn-link {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--brand-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ---------------- Right: preview ---------------- */
+.preview-panel {
+  min-width: 0;
+  min-height: 0;
+  background: var(--pane); /* the grey "desk" the paper sits on */
+}
+
+/* ---------------- Small screens: stack the panes ---------------- */
+@media (max-width: 900px) {
+  .workspace {
+    display: block;
+  }
+
+  .editor {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tab-content {
+    overflow: visible;
+  }
+
+  .preview-panel {
+    height: 90vh;
+  }
+}

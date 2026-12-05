@@ -1,0 +1,107 @@
+/*
+  Designer templates. These three take over the whole page (no outer padding),
+  so they set --content-top to 0 for the page-break guides.
+*/
+@layer templates {
+  /* Creative: bold color header. It is still one column, so ATS reads it fine. */
+  .resume.t-creative {
+    --content-top: 0px;
+    padding: 0;
+
+    & .head {
+      padding: 38px 48px 26px;
+      background: var(--accent);
+      color: #fff;
+    }
+    & h1 {
+      color: #fff;
+      font-size: 2.5em;
+      letter-spacing: -0.01em;
+    }
+    & .role {
+      color: #fff;
+      font-size: 0.95em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+    & .contact { color: #fff; opacity: 0.95; }
+    & .sep { color: #fff; opacity: 0.6; }
+    & .body { padding: 6px 48px 44px; }
+    & h2 {
+      display: inline-block;
+      padding-bottom: 0.1em;
+      color: var(--accent);
+      border-bottom: 3px solid var(--accent);
+    }
+  }
+
+  /* Studio: header on top, then a main column and a tinted side panel. */
+  .resume.t-studio {
+    --content-top: 0px;
+    padding: 0;
+
+    & .head {
+      padding: 28px 40px 14px;
+      border-top: 10px solid var(--accent);
+    }
+    & h1 { color: var(--accent); font-size: 2.4em; }
+    & h2 {
+      padding-bottom: 0.15em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--accent);
+    }
+    & .st-wrap {
+      display: grid;
+      flex: 1;
+      grid-template-columns: 1fr 31%;
+    }
+    & .st-main { padding: 4px 28px 40px 40px; }
+    & .st-side { padding: 4px 22px 40px; background: var(--tint); }
+  }
+
+  /* Sidebar: colored left column. Looks great, but ATS may read it out of order. */
+  .resume.t-sidebar {
+    --content-top: 0px;
+    padding: 0;
+
+    & .sb-wrap {
+      display: grid;
+      flex: 1;
+      grid-template-columns: 32% 1fr;
+    }
+    & .sb-left {
+      padding: 36px 22px;
+      background: var(--accent);
+      color: #fff;
+
+      & h1 { font-size: 1.6em; overflow-wrap: anywhere; }
+      & .role { color: #fff; opacity: 0.9; }
+      & h2 {
+        padding-bottom: 0.15em;
+        color: #fff;
+        border-bottom: 1px solid rgb(255 255 255 / 0.5);
+      }
+      & :is(.sub, .when) { color: #fff; opacity: 0.9; }
+      & .entry-head { flex-direction: column; gap: 0; }
+    }
+    & .contact-list {
+      margin: 14px 0 0;
+      padding: 0;
+      font-size: 0.82em;
+      list-style: none;
+      overflow-wrap: anywhere;
+
+      & li { margin-bottom: 0.4em; }
+    }
+    & .sb-right {
+      padding: 36px 30px;
+
+      & h2 {
+        padding-bottom: 0.15em;
+        color: var(--accent);
+        border-bottom: 1px solid var(--accent);
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+/*
+  The resume sheet: an A4 page that works both on screen and in print.
+  Every size inside is in em, so changing the font size or the one-page
+  "fit" scale resizes the whole layout together.
+*/
+@layer resume {
+  /* The grey "desk" area. It scrolls on its own, independently of the editor. */
+  .sheet-scroll {
+    flex: 1;
+    min-height: 0;
+    padding: 1.5rem;
+    overflow: auto;
+    scrollbar-gutter: stable; /* stops the zoom from jumping when a scrollbar appears */
+  }
+
+  /* Takes up exactly the space of the zoomed paper, so scrolling feels right */
+  .sheet-frame {
+    margin-inline: auto;
+  }
+
+  .resume {
+    /* ---- Page geometry. --margin is set from the component, in one place. ---- */
+    --margin: 12mm;
+    --content-top: var(--margin);
+    --content-h: calc(297mm - 2 * var(--margin));
+
+    /* ---- Colors. A template can override any of these. ---- */
+    --accent: #1f3a5f;
+    --text: #111;
+    --soft-text: #444;
+    --rule: #cfd4dc;
+    --tint: #eef2ff; /* fallback for browsers without color-mix */
+
+    /* ---- Set from the component ---- */
+    --fs: 14px;  /* the font size chosen in the Design tab */
+    --fit: 1;    /* one-page mode lowers this until everything fits */
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    transform-origin: top left; /* the zoom shrinks the paper towards its top-left corner */
+    width: 210mm;
+    min-height: var(--sheet-min, 297mm);
+    padding: var(--margin);
+    background: #fff;
+    color: var(--text);
+    font-size: calc(var(--fs) * var(--fit));
+    line-height: 1.45;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgb(16 24 40 / 0.08);
+    /* "clip" (not "hidden") so the sheet can still grow taller than one page */
+    overflow: clip;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+
+    @supports (color: color-mix(in srgb, red, blue)) {
+      --tint: color-mix(in srgb, var(--accent) 10%, white);
+    }
+
+    /* ---------- Typography ---------- */
+    & h1 {
+      margin: 0;
+      font-size: 2em;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+
+    & h2 {
+      margin: 1.1em 0 0.45em;
+      font-size: 0.95em;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-wrap: balance;
+      break-after: avoid; /* never leave a heading alone at the bottom of a page */
+    }
+
+    & p {
+      margin: 0.2em 0;
+      text-wrap: pretty;
+      orphans: 2;
+      widows: 2;
+    }
+
+    & ul {
+      margin: 0.25em 0 0;
+      padding-left: 1.2em;
+    }
+
+    & li {
+      margin-bottom: 0.15em;
+      break-inside: avoid;
+    }
+
+    /* ---------- Building blocks ---------- */
+    & .body { flex: 1; }
+    & section { margin-bottom: 0.4em; }
+
+    & .role {
+      margin: 0.15em 0;
+      font-size: 1.1em;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    & .contact {
+      margin: 0.3em 0 0;
+      font-size: 0.85em;
+      color: var(--soft-text);
+    }
+
+    & .sep { color: #999; }
+
+    & .entry {
+      margin-bottom: 0.7em;
+      break-inside: avoid; /* keep one job or project together on a page */
+    }
+
+    & .entry-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    & .when {
+      font-size: 0.9em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--soft-text);
+    }
+
+    & .sub {
+      font-style: italic;
+      color: var(--soft-text);
+    }
+
+    /* ---------- Two-page mode: dashed lines where page breaks will fall ---------- */
+    &.two-page::before,
+    &.two-page::after {
+      content: 'page break (approx.)';
+      position: absolute;
+      inset-inline: 0;
+      z-index: 5;
+      padding: 2px 6px 0;
+      border-top: 1px dashed #f04438;
+      color: #f04438;
+      font: 600 10px/1 system-ui, sans-serif;
+      letter-spacing: 0.04em;
+      text-align: right;
+      pointer-events: none;
+    }
+
+    &.two-page::before { top: calc(var(--content-top) + var(--content-h)); }
+    &.two-page::after { top: calc(var(--content-top) + 2 * var(--content-h)); }
+  }
+}

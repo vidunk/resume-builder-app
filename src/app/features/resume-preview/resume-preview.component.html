@@ -1,0 +1,165 @@
+<div class="toolbar no-print">
+  <div class="mode" role="group" aria-label="Resume length">
+    <button type="button" [class.on]="design().pageMode === 'one'" (click)="setMode('one')">1 page</button>
+    <button type="button" [class.on]="design().pageMode === 'two'" (click)="setMode('two')">2 pages</button>
+  </div>
+  <p class="status" [class.warn]="!status().ok">{{ status().text }}</p>
+  <div class="zoom" role="group" aria-label="Preview size">
+    <button type="button" (click)="zoomBy(-10)" aria-label="Zoom out">−</button>
+    <span class="zoom-label">{{ zoomLabel() }}</span>
+    <button type="button" (click)="zoomBy(10)" aria-label="Zoom in">+</button>
+    <button type="button" [class.on]="manualZoom() === null" (click)="fitToWidth()">Fit</button>
+  </div>
+</div>
+
+<div #scroller class="sheet-scroll">
+  <div class="sheet-frame" [style.width.px]="frameWidth()" [style.height.px]="frameHeight()">
+    <div #sheet id="resume-preview" class="resume"
+         [class]="'t-' + design().template + (design().pageMode === 'one' ? ' one-page' : ' two-page')"
+         [style.font-family]="design().fontFamily"
+         [style.--fs]="design().fontSize + 'px'"
+         [style.--margin]="marginMm() + 'mm'"
+         [style.--accent]="design().accentColor"
+         [style.transform]="'scale(' + zoom() + ')'">
+
+      <!-- Sections, written once and reused by every layout below -->
+      <ng-template #summaryTpl>
+        @if (data().summary.trim()) {
+          <section><h2>Summary</h2><p>{{ data().summary }}</p></section>
+        }
+      </ng-template>
+
+      <ng-template #skillsTpl>
+        @if (data().skills.length) {
+          <section><h2>Skills</h2><p class="skills-line">{{ data().skills.join(', ') }}</p></section>
+        }
+      </ng-template>
+
+      <ng-template #experienceTpl>
+        @if (data().experience.length) {
+          <section>
+            <h2>Experience</h2>
+            @for (job of data().experience; track job.id) {
+              <div class="entry">
+                <div class="entry-head">
+                  <strong>{{ job.title || 'Job Title' }}</strong>
+                  <span class="when">{{ job.duration }}</span>
+                </div>
+                @if (job.company) { <div class="sub">{{ job.company }}</div> }
+                @if (bulletsFor(job).length) {
+                  <ul>@for (line of bulletsFor(job); track $index) { <li>{{ line }}</li> }</ul>
+                }
+              </div>
+            }
+          </section>
+        }
+      </ng-template>
+
+      <ng-template #projectsTpl>
+        @if (data().projects.length) {
+          <section>
+            <h2>Projects</h2>
+            @for (project of data().projects; track project.id) {
+              <div class="entry">
+                <div class="entry-head"><strong>{{ project.name || 'Project Name' }}</strong></div>
+                @if (project.tech) { <div class="sub">{{ project.tech }}</div> }
+                @if (bulletsFor(project).length) {
+                  <ul>@for (line of bulletsFor(project); track $index) { <li>{{ line }}</li> }</ul>
+                }
+              </div>
+            }
+          </section>
+        }
+      </ng-template>
+
+      <ng-template #educationTpl>
+        @if (data().education.length) {
+          <section>
+            <h2>Education</h2>
+            @for (school of data().education; track school.id) {
+              <div class="entry">
+                <div class="entry-head">
+                  <strong>{{ school.degree || 'Degree' }}</strong>
+                  <span class="when">{{ school.year }}</span>
+                </div>
+                @if (school.institution) { <div class="sub">{{ school.institution }}</div> }
+              </div>
+            }
+          </section>
+        }
+      </ng-template>
+
+      <ng-template #certsTpl>
+        @if (data().certifications.length) {
+          <section>
+            <h2>Certifications</h2>
+            <ul>@for (cert of data().certifications; track cert) { <li>{{ cert }}</li> }</ul>
+          </section>
+        }
+      </ng-template>
+
+      <ng-template #headerTpl>
+        <header class="head">
+          <div>
+            <h1>{{ data().fullName || 'Your Name' }}</h1>
+            @if (data().targetRole) { <p class="role">{{ data().targetRole }}</p> }
+          </div>
+          <p class="contact">
+            @for (item of contacts(); track item; let last = $last) {
+              <span>{{ item }}</span>@if (!last) { <span class="sep"> | </span> }
+            }
+          </p>
+        </header>
+      </ng-template>
+
+      <!-- Layouts -->
+      @if (design().template === 'sidebar') {
+        <div class="sb-wrap">
+          <aside class="sb-left">
+            <h1>{{ data().fullName || 'Your Name' }}</h1>
+            @if (data().targetRole) { <p class="role">{{ data().targetRole }}</p> }
+            <ul class="contact-list">
+              @for (item of contacts(); track item) { <li>{{ item }}</li> }
+            </ul>
+            <ng-container *ngTemplateOutlet="skillsTpl"></ng-container>
+            <ng-container *ngTemplateOutlet="educationTpl"></ng-container>
+            <ng-container *ngTemplateOutlet="certsTpl"></ng-container>
+          </aside>
+          <div class="sb-right">
+            <ng-container *ngTemplateOutlet="summaryTpl"></ng-container>
+            <ng-container *ngTemplateOutlet="experienceTpl"></ng-container>
+            <ng-container *ngTemplateOutlet="projectsTpl"></ng-container>
+          </div>
+        </div>
+      } @else if (design().template === 'studio') {
+        <ng-container *ngTemplateOutlet="headerTpl"></ng-container>
+        <div class="st-wrap">
+          <div class="st-main">
+            <ng-container *ngTemplateOutlet="summaryTpl"></ng-container>
+            <ng-container *ngTemplateOutlet="experienceTpl"></ng-container>
+            <ng-container *ngTemplateOutlet="projectsTpl"></ng-container>
+          </div>
+          <aside class="st-side">
+            <ng-container *ngTemplateOutlet="skillsTpl"></ng-container>
+            <ng-container *ngTemplateOutlet="educationTpl"></ng-container>
+            <ng-container *ngTemplateOutlet="certsTpl"></ng-container>
+          </aside>
+        </div>
+      } @else {
+        <ng-container *ngTemplateOutlet="headerTpl"></ng-container>
+        <div class="body">
+          @for (section of sections(); track section) {
+            @switch (section) {
+              @case ('summary') { <ng-container *ngTemplateOutlet="summaryTpl"></ng-container> }
+              @case ('skills') { <ng-container *ngTemplateOutlet="skillsTpl"></ng-container> }
+              @case ('experience') { <ng-container *ngTemplateOutlet="experienceTpl"></ng-container> }
+              @case ('projects') { <ng-container *ngTemplateOutlet="projectsTpl"></ng-container> }
+              @case ('education') { <ng-container *ngTemplateOutlet="educationTpl"></ng-container> }
+              @case ('certifications') { <ng-container *ngTemplateOutlet="certsTpl"></ng-container> }
+            }
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
